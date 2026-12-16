@@ -43,10 +43,10 @@ Para produzir a evidência foi utilizado o script **req_test.sh**.
 ### 3.2. Injeção de Headers de Proxy
 *Evidência da aplicação back-end recebendo o IP real do cliente:*
 
-    [Cole a saída do curl demonstrando os headers X-Real-IP e X-Forwarded-For no retorno]
+![Retorno do curl mostrand os headers recebidos](06-curl-headers.png)
 
 ## 4. Análise: Limitações da versão Open Source
 **Pergunta:** Por que a versão Open Source do Nginx não possui suporte nativo aos algoritmos de *Least Response Time* e *Adaptive Routing*? Como essas limitações são tratadas no mercado?
 
 **Resposta:**
-[Redija sua justificativa técnica e comercial aqui]
+
