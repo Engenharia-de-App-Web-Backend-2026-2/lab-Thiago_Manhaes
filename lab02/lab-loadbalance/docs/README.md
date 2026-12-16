@@ -49,4 +49,4 @@ Para produzir a evidência foi utilizado o script **req_test.sh**.
 **Pergunta:** Por que a versão Open Source do Nginx não possui suporte nativo aos algoritmos de *Least Response Time* e *Adaptive Routing*? Como essas limitações são tratadas no mercado?
 
 **Resposta:**
-
+Se tratava, muito provavelmente, de uma decisão comercial com o objetivo de diferenciar a versão proprietária da aberta. Essa limitação podia ser contornada através do uso de extensões próprias, de adaptações utilizando os recursos existentes, como least_conn com pesos (weight), timeouts e mecanismos passivos de detecção de falhas (fail_timeout e max_fails), ou da delegação do balanceamento baseado em latência para serviços gerenciados, como o Cloudflare Load Balancing
