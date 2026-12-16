@@ -29,14 +29,16 @@ A evidência foi produzida utilizando o script **load_test.sh**.
 ### 2.3. Least Connections
 *Trecho de configuração aplicado:*
 
-    [Cole o trecho do bloco upstream aqui]
+![Saída do terminal mostrando a configuração aplicada](04-least-connection-configuracao.png)
 
 ## 3. Segurança e Rastreabilidade
 
 ### 3.1. Rate Limiting
 *Evidência do bloqueio por excesso de requisições (comprovando o erro 503):*
 
-    [Cole a saída do terminal mostrando as requisições bem-sucedidas e as rejeitadas]
+Para produzir a evidência foi utilizado o script **req_test.sh**.
+
+![Saída do terminal com o bloqueio.](05-bloqueio-rate-limit.png)
 
 ### 3.2. Injeção de Headers de Proxy
 *Evidência da aplicação back-end recebendo o IP real do cliente:*
