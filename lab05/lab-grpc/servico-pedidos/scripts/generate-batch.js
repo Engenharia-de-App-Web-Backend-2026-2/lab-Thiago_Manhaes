@@ -19,4 +19,4 @@ const outputPath = path.join(__dirname, '../lote-produtos.json');
 // Escreve o arquivo no disco
 fs.writeFileSync(outputPath, JSON.stringify(batch, null, 2));
 
-console.log(`✅ Arquivo gerado com sucesso! ${TOTAL_PRODUCTS} produtos salvos em lote-produtos.json`);
+console.log(`Arquivo lote-produtos.json gerado com ${TOTAL_PRODUCTS} produtos.`);

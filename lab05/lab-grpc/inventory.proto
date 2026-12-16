@@ -2,30 +2,30 @@ syntax = "proto3";
 
 package inventory;
 
-// Definição do serviço e seus métodos
 service InventoryService {
-  // Comunicação Unary (1 request -> 1 response)
   rpc CheckStock (StockRequest) returns (StockResponse);
-  
-  // Comunicação Server Streaming (1 request -> N responses)
   rpc StreamProductUpdates (StreamRequest) returns (stream ProductUpdate);
+  rpc UpdateStockBatch (stream BatchUpdateRequest) returns (BatchUpdateResponse);
+  rpc ProcessLiveOrders (stream LiveOrderRequest) returns (stream LiveOrderResponse);
 }
 
-// Estruturas de dados (Mensagens)
-message StockRequest {
-  string product_id = 1;
-}
-
-message StockResponse {
-  bool available = 1;
-  int32 quantity = 2;
-}
-
-message StreamRequest {
-  string category = 1;
-}
-
-message ProductUpdate {
+message StockRequest { string product_id = 1; }
+message StockResponse { bool available = 1; int32 quantity = 2; }
+message StreamRequest { string category = 1; }
+message ProductUpdate { string product_id = 1; string status = 2; }
+message BatchUpdateRequest {
   string product_id = 1;
   string status = 2;
+  int32 quantity_added = 3;
+}
+message BatchUpdateResponse { int32 total_processed = 1; string message = 2; }
+message LiveOrderRequest {
+  string order_id = 1;
+  string product_id = 2;
+  int32 amount = 3;
+}
+message LiveOrderResponse {
+  string order_id = 1;
+  string status = 2;
+  string message = 3;
 }

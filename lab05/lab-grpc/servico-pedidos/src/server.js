@@ -8,6 +8,8 @@ const port = Number(process.env.PORT) || 3000;
 app.use(express.json());
 app.post('/orders', controller.createOrder);
 app.get('/orders/updates/:category', controller.streamProductUpdates);
+app.post('/orders/batch-update', controller.updateStockBatch);
+app.post('/orders/live', controller.processLiveOrders);
 
 app.get('/health', (_req, res) => res.status(200).json({ status: 'ok' }));
 app.use((error, _req, res, _next) => {

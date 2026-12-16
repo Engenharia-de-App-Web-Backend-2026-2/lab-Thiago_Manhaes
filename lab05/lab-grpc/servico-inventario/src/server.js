@@ -43,7 +43,41 @@ const inventoryHandlers = {
     }, 1000);
   },
 
+  UpdateStockBatch(call, callback) {
+    let totalProcessed = 0;
+    call.on('data', (product) => {
+      totalProcessed += 1;
+      if (totalProcessed % 100 === 0) {
+        console.log(`[gRPC] Itens do lote processados: ${totalProcessed}`);
+      }
+      // Aqui seria feita a atualização persistente do estoque.
+      void product;
+    });
+    call.on('end', () => {
+      callback(null, {
+        total_processed: totalProcessed,
+        message: `Lote processado com sucesso: ${totalProcessed} produtos.`,
+      });
+    });
+    call.on('error', (error) => console.error('[gRPC] Erro no lote:', error.message));
+  },
 
+  ProcessLiveOrders(call) {
+    call.on('data', (order) => {
+      const approved = Math.random() < 0.7;
+      const response = {
+        order_id: order.order_id,
+        status: approved ? 'APPROVED' : 'REJECTED',
+        message: approved
+          ? `Pedido do produto ${order.product_id} aprovado.`
+          : `Pedido do produto ${order.product_id} rejeitado por indisponibilidade simulada.`,
+      };
+      console.log('[gRPC] Pedido processado:', response);
+      call.write(response);
+    });
+    call.on('end', () => call.end());
+    call.on('error', (error) => console.error('[gRPC] Erro no fluxo de pedidos:', error.message));
+  },
 };
 
 function startServer() {

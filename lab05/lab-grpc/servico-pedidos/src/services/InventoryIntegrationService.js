@@ -44,6 +44,38 @@ class InventoryIntegrationService {
     });
   }
 
+  updateStockBatch(products) {
+    return new Promise((resolve, reject) => {
+      const call = this.client.UpdateStockBatch((error, response) => {
+        if (error) return reject(error);
+        resolve(response);
+      });
+      call.on('error', reject);
+      for (const product of products) {
+        if (!call.write(product)) {
+          // A API gerada mantém o backpressure; o lote desta atividade é pequeno.
+        }
+      }
+      call.end();
+    });
+  }
+
+  processLiveOrders(orders) {
+    return new Promise((resolve, reject) => {
+      const responses = [];
+      const call = this.client.ProcessLiveOrders();
+      call.on('data', (response) => {
+        responses.push(response);
+        console.log('[Service] Resultado recebido:', response);
+      });
+      call.on('end', () => resolve(responses));
+      call.on('error', reject);
+
+      for (const order of orders) call.write(order);
+      call.end();
+    });
+  }
+
   close() {
     this.client.close();
   }
