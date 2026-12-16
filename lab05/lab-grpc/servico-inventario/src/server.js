@@ -1,8 +1,14 @@
+const fs = require('fs');
 const grpc = require('@grpc/grpc-js');
 const protoLoader = require('@grpc/proto-loader');
 const path = require('path');
 
-const PROTO_PATH = path.resolve(__dirname, '../../inventory.proto');
+const protoCandidates = [
+  path.resolve(__dirname, '../../inventory.proto'),
+  path.resolve(__dirname, '../inventory.proto'),
+];
+const PROTO_PATH = protoCandidates.find((candidate) => fs.existsSync(candidate));
+if (!PROTO_PATH) throw new Error('inventory.proto não encontrado');
 
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   keepCase: true,
@@ -83,7 +89,7 @@ const inventoryHandlers = {
 function startServer() {
   const server = new grpc.Server();
   server.addService(inventoryProto.InventoryService.service, inventoryHandlers);
-  const address = '0.0.0.0:50051';
+  const address = process.env.INVENTORY_GRPC_BIND || '0.0.0.0:50051';
   server.bindAsync(address, grpc.ServerCredentials.createInsecure(), (error, port) => {
     if (error) {
       console.error('[gRPC] Falha ao iniciar servidor:', error);

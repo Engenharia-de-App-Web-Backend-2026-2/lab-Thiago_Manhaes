@@ -1,8 +1,14 @@
+const fs = require('fs');
 const path = require('path');
 const grpc = require('@grpc/grpc-js');
 const protoLoader = require('@grpc/proto-loader');
 
-const PROTO_PATH = path.resolve(__dirname, '../../../inventory.proto');
+const protoCandidates = [
+  path.resolve(__dirname, '../../../inventory.proto'),
+  path.resolve(__dirname, '../../inventory.proto'),
+];
+const PROTO_PATH = protoCandidates.find((candidate) => fs.existsSync(candidate));
+if (!PROTO_PATH) throw new Error('inventory.proto não encontrado');
 
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   keepCase: true,
@@ -15,7 +21,7 @@ const inventoryProto = grpc.loadPackageDefinition(packageDefinition).inventory;
 
 class InventoryIntegrationService {
   constructor() {
-    const address = 'localhost:50051';
+    const address = process.env.INVENTORY_SERVICE_URL || 'localhost:50051';
     this.client = new inventoryProto.InventoryService(
       address,
       grpc.credentials.createInsecure(),
