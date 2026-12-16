@@ -13,11 +13,13 @@ A porta 8080 do computador está ocupada por outra aplicação. Por isso, o bala
 ### 2.1. Round Robin com Peso (Weighted)
 *Qual configuração foi aplicada no `nginx.conf`?*
 
-    [Cole o trecho do bloco upstream aqui]
+![Configuração do Nginx utilizando o Round Robin com pesos](02-configuracao-ngix.png)
 
 *Evidência da distribuição desproporcional (saída do terminal):*
 
-    [Cole a saída do terminal aqui]
+A evidência foi produzida utilizando o script **load_test.sh**.
+
+![Contagem de requisições](02-script-de-contagem-de-requisicoes.png)
 
 ### 2.2. IP Hash (Persistência de Sessão)
 *Evidência de que o tráfego foi fixado em um único nó:*
