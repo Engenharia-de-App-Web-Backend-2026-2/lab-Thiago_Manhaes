@@ -1,13 +1,12 @@
 # Lab 01: Balanceamento de Carga com Nginx
 
-**Aluno:** [Seu Nome Completo]
+**Aluno:** Thiago Manhães da Conceição.
 
 ## 1. Ajuste de Porta (8081)
-*Descreva brevemente quais arquivos foram alterados para a porta 8081 e cole abaixo a saída do terminal comprovando o funcionamento na nova porta.*
 
 A porta 8080 do computador está ocupada por outra aplicação. Por isso, o balanceador utiliza a porta 8081, com mapeamento `8081:8081` no Docker Compose e `listen 8081` no Nginx. O script de carga acessa `http://localhost:8081`.
 
-    [Cole a saída do curl ou print do terminal aqui]
+![Saída do docker compose ps e do curl para a porta 8081](01-ajuste-de-porta.png)
 
 ## 2. Teste dos Algoritmos de Balanceamento
 
