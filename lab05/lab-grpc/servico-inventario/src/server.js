@@ -1,59 +1,62 @@
-// Este é o microsserviço que expõe a porta gRPC (50051) e implementa a lógica de negócio definida no contrato.
-
 const grpc = require('@grpc/grpc-js');
 const protoLoader = require('@grpc/proto-loader');
 const path = require('path');
 
-// Carregamento do arquivo .proto
-const PROTO_PATH = path.resolve(__dirname, '../inventory.proto');
+const PROTO_PATH = path.resolve(__dirname, '../../inventory.proto');
+
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
-  keepCase: true, longs: String, enums: String, defaults: true, oneofs: true
+  keepCase: true,
+  longs: String,
+  enums: String,
+  defaults: true,
+  oneofs: true,
 });
 const inventoryProto = grpc.loadPackageDefinition(packageDefinition).inventory;
 
-// Handlers com a lógica de negócio
 const inventoryHandlers = {
-  // Implementação do método Unary
-  CheckStock: (call, callback) => {
+  CheckStock(call, callback) {
     const productId = call.request.product_id;
-    
-    // Simulação de busca no banco de dados
     console.log(`[gRPC] Verificando estoque para o produto: ${productId}`);
-    const mockStock = { available: true, quantity: 42 };
-    
-    // O callback retorna (Erro, Resposta)
-    callback(null, mockStock);
+    callback(null, { available: true, quantity: 42 });
   },
 
-  // Implementação do método Server Streaming
-  StreamProductUpdates: (call) => {
-    const category = call.request.category;
+  StreamProductUpdates(call) {
+    const { category } = call.request;
     console.log(`[gRPC] Iniciando stream para categoria: ${category}`);
-    
     let count = 0;
     const interval = setInterval(() => {
-      call.write({ product_id: `prod-${count}`, status: 'Atualizado' });
-      count++;
-      
+      if (call.cancelled) {
+        clearInterval(interval);
+        return;
+      }
+      const update = {
+        product_id: `${category || 'produto'}-${count + 1}`,
+        status: 'Atualizado',
+      };
+      console.log('[gRPC] Enviando atualização:', update);
+      call.write(update);
+      count += 1;
       if (count >= 5) {
         clearInterval(interval);
-        call.end(); // Encerra a stream do lado do servidor
+        call.end();
       }
     }, 1000);
-  }
+  },
+
+
 };
 
-// Inicialização do servidor
 function startServer() {
   const server = new grpc.Server();
   server.addService(inventoryProto.InventoryService.service, inventoryHandlers);
-  
-  server.bindAsync('0.0.0.0:50051', grpc.ServerCredentials.createInsecure(), (err, port) => {
-    if (err) {
-      console.error(err);
+  const address = '0.0.0.0:50051';
+  server.bindAsync(address, grpc.ServerCredentials.createInsecure(), (error, port) => {
+    if (error) {
+      console.error('[gRPC] Falha ao iniciar servidor:', error);
+      process.exitCode = 1;
       return;
     }
-    console.log(`Servidor de Inventário gRPC rodando na porta ${port}`);
+    console.log(`Servidor de Inventário gRPC rodando em ${address} (porta ${port})`);
     server.start();
   });
 }

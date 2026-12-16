@@ -1,0 +1,16 @@
+{
+  "name": "servico-pedidos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST e cliente gRPC do laboratório",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "generate-batch": "node scripts/generate-batch.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.13.4",
+    "@grpc/proto-loader": "^0.7.15",
+    "express": "^5.1.0"
+  }
+}
