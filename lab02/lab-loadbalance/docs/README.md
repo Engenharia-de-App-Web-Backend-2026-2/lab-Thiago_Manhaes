@@ -24,7 +24,7 @@ A evidência foi produzida utilizando o script **load_test.sh**.
 ### 2.2. IP Hash (Persistência de Sessão)
 *Evidência de que o tráfego foi fixado em um único nó:*
 
-    [Cole a saída do terminal demonstrando o mesmo hostname em requisições seguidas]
+![Saída do terminal com a contagem de requisições usando o IP Hash](03-ip-hash-saida-terminal.png)
 
 ### 2.3. Least Connections
 *Trecho de configuração aplicado:*
