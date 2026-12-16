@@ -6,8 +6,7 @@ const PORT = process.env.PORT || 3000;
 
 
 // Importando o controller de acesso
-// TODO 
-// const { handleAccessRequest } = require("./interfaces/controllers/access.controller");
+const { handleAccessRequest } = require("./interfaces/controllers/access.controller");
 
 // Importando o controller de status
 const { getStatus } = require('./interfaces/controllers/status.controller');
@@ -17,8 +16,7 @@ const { lerAvisoHandler } = require("./interfaces/controllers/aviso.controller")
 
 
 // Rota de Acesso (Log e Contagem)
-// TODO
-// app.get('/api/access', handleAccessRequest);
+app.get('/api/access', handleAccessRequest);
 
 // Rota de Health Check (Verificação de Status)
 app.get('/api/status', getStatus);
