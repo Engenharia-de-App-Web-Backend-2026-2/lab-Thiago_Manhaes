@@ -1,0 +1,5 @@
+.env
+aviso.txt
+dados/
+node_modules/
+.git/
